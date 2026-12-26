@@ -14,21 +14,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Prepare game
+      - name: Build game
         run: |
-          [ -f upgrade.txt ] || unzip -o christmas2027.zip upgrade.txt
           mkdir www
-          python3 - <<'PY'
-          s = open('index.html', encoding='utf-8').read()
-          if 'peerjs' not in s:
-              u = open('upgrade.txt', encoding='utf-8').read()
-              a, sep, b = s.rpartition('</body>')
-              assert sep, 'index.html is incomplete'
-              s = a + u + sep + b
-          open('www/index.html', 'w', encoding='utf-8').write(s)
-          PY
-      - name: Build
-        run: |
+          unzip game-ready.zip index.html -d www
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init Xmas2027 com.hamid.xmas2027 --web-dir www
